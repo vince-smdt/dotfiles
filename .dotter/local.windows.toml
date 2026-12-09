@@ -2,6 +2,7 @@ packages = [
     "nvim",
     "starship",
     "psmux",
+    "powershell",
 ]
 
 [files]
