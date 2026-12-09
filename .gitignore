@@ -1,9 +1,9 @@
 *matugen.css
-matugen/.config/matugen/colors.css
+matugen/colors.css
 
-hypr/.config/hypr/hyprlock-colors.conf
+hypr/hyprlock-colors.conf
 
-swayosd/.config/swayosd/colors.css
+swayosd/colors.css
 
 .dotter/local.toml
 .dotter/cache.toml

@@ -6,34 +6,35 @@ default_target_type = "symbolic"
 "bash/logos" = "~/logos"
 
 [hypr.files]
-"hypr/.config/hypr" = "~/.config/hypr"
+"hypr" = "~/.config/hypr"
 
 [kitty.files]
-"kitty/.config/kitty" = "~/.config/kitty"
+"kitty" = "~/.config/kitty"
 
 [matugen.files]
-"matugen/.config/matugen" = "~/.config/matugen"
+"matugen" = "~/.config/matugen"
 
 [nvim.files]
-"nvim/.config/nvim" = "~/.config/nvim"
+"nvim" = "~/.config/nvim"
 
 [psmux.files]
-"tmux/.psmux.conf" = "~/.psmux.conf"
+"tmux/tmux.conf" = "~/.psmux.conf"
 
 [rofi.files]
-"rofi/.config/rofi" = "~/.config/rofi"
+"rofi" = "~/.config/rofi"
 
 [starship.files]
-"starship/.config/starship.toml" = "~/.config/starship.toml"
+"starship/starship.toml" = "~/.config/starship.toml"
 
 [swaync.files]
-"swaync/.config/swaync" = "~/.config/swaync"
+"swaync" = "~/.config/swaync"
 
 [swayosd.files]
-"swayosd/.config/swayosd" = "~/.config/swayosd"
+"swayosd" = "~/.config/swayosd"
 
 [tmux.files]
-"tmux/.config/tmux" = "~/.config/tmux"
+"tmux/tmux.conf" = "~/.config/tmux/tmux.conf"
+"tmux/scripts" = "~/.config/tmux/scripts"
 
 [waybar.files]
-"waybar/.config/waybar" = "~/.config/waybar"
+"waybar" = "~/.config/waybar"

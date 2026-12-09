@@ -5,4 +5,4 @@ packages = [
 ]
 
 [files]
-"nvim/.config/nvim" = "~/AppData/Local/nvim"
+"nvim" = "~/AppData/Local/nvim"
