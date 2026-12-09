@@ -1,0 +1,36 @@
+[settings]
+default_target_type = "symbolic"
+
+[bash.files]
+"bash/.bashrc" = "~/.bashrc"
+"bash/logos" = "~/logos"
+
+[hypr.files]
+"hypr/.config/hypr" = "~/.config/hypr"
+
+[kitty.files]
+"kitty/.config/kitty" = "~/.config/kitty"
+
+[matugen.files]
+"matugen/.config/matugen" = "~/.config/matugen"
+
+[nvim.files]
+"nvim/.config/nvim" = "~/.config/nvim"
+
+[rofi.files]
+"rofi/.config/rofi" = "~/.config/rofi"
+
+[starship.files]
+"starship/.config/starship.toml" = "~/.config/starship.toml"
+
+[swaync.files]
+"swaync/.config/swaync" = "~/.config/swaync"
+
+[swayosd.files]
+"swayosd/.config/swayosd" = "~/.config/swayosd"
+
+[tmux.files]
+"tmux/.config/tmux" = "~/.config/tmux"
+
+[waybar.files]
+"waybar/.config/waybar" = "~/.config/waybar"

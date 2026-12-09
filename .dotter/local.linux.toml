@@ -1,0 +1,13 @@
+packages = [
+  "bash",
+  "hypr",
+  "kitty",
+  "matugen",
+  "nvim",
+  "rofi",
+  "starship",
+  "swaync",
+  "swayosd",
+  "tmux",
+  "waybar",
+]

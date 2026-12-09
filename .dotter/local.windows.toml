@@ -1,0 +1,4 @@
+packages = ["nvim", "starship"]
+
+[files]
+"nvim/.config/nvim" = "~/AppData/Local/nvim"
