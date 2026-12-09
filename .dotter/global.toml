@@ -17,6 +17,9 @@ default_target_type = "symbolic"
 [nvim.files]
 "nvim/.config/nvim" = "~/.config/nvim"
 
+[psmux.files]
+"tmux/.psmux.conf" = "~/.psmux.conf"
+
 [rofi.files]
 "rofi/.config/rofi" = "~/.config/rofi"
 
