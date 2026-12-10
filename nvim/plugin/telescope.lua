@@ -16,7 +16,7 @@ local function setup()
 
 	require("telescope").setup({
 		defaults = {
-			path_display = { "smart" },
+			path_display = { "filename_first" },
 		},
 		extensions = {
 			["ui-select"] = {

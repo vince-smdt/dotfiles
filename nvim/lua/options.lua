@@ -24,8 +24,14 @@ vim.o.mouse = ""
 vim.o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
--- Vim Mode
+-- Command area
+vim.o.cmdheight = 0
 vim.o.showmode = false
+require("vim._core.ui2").enable({
+	msg = { targets = "msg" },
+})
+vim.opt.messagesopt:append("timeout:3000")
+vim.opt.shortmess:append("W")
 
 -- Undo
 vim.o.undofile = true
