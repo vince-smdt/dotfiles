@@ -4,8 +4,12 @@ local function setup()
 	})
 
 	require("which-key").setup({
-		delay = 0,
+		preset = "helix",
+		delay = 1000,
+		win = { title_pos = "center" },
+		keys = { scroll_down = "<c-f>", scroll_up = "<c-b>" },
 		spec = {
+			{ "<leader>", group = "Leader" },
 			{ "<leader>s", group = "[S]earch" },
 			{ "<leader>t", group = "[T]oggle" },
 			{ "<leader>g", group = "[G]it" },
