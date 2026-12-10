@@ -22,12 +22,22 @@ vim.keymap.set("n", "<leader>gd", function()
 	vim.cmd("Gdiffsplit")
 end, { desc = "Git: Diff" })
 
+local function async_git(cmd)
+	local buf = vim.api.nvim_get_current_buf()
+	vim.async.run(function()
+		local res = vim.async.await(3, vim.system, { "git", cmd }, { text = true })
+		vim.async.await(vim.schedule)
+		vim.notify(vim.trim(res.stdout .. res.stderr), res.code ~= 0 and vim.log.levels.ERROR or nil)
+		vim.fn.FugitiveDidChange(buf)
+	end)
+end
+
 vim.keymap.set("n", "<leader>gpl", function()
-	vim.cmd("G pull")
+	async_git("pull")
 end, { desc = "Git: Pull" })
 
 vim.keymap.set("n", "<leader>gps", function()
-	vim.cmd("G push")
+	async_git("push")
 end, { desc = "Git: Push" })
 
 local gitsigns = require("gitsigns")
