@@ -2,14 +2,45 @@ vim.pack.add({
 	{ src = GH .. "nvim-lua/plenary.nvim" },
 	{ src = GH .. "ThePrimeagen/harpoon", version = "harpoon2" },
 })
+
+local function to_filename_first(path)
+	local file = vim.fn.fnamemodify(path, ":t")
+	local dir = vim.fn.fnamemodify(path, ":h")
+	dir = vim.fs.relpath(vim.fn.getcwd(), dir) or dir
+	return dir == "." and file or file .. " " .. dir
+end
+
+local function from_filename_first(line)
+	local file, dir = line:match("^(%S+) (.+)$")
+	return file and dir .. "/" .. file or line
+end
+
 local harpoon
 local function hp()
 	if not harpoon then
 		harpoon = require("harpoon")
-		harpoon:setup()
+		local default = require("harpoon.config").get_default_config().default
+		harpoon:setup({
+			default = {
+				display = function(item)
+					return to_filename_first(item.value)
+				end,
+				create_list_item = function(config, line)
+					return default.create_list_item(config, line and from_filename_first(line))
+				end,
+			},
+		})
 	end
 	return harpoon
 end
+
+vim.api.nvim_set_hl(0, "HarpoonDir", { default = true, link = "Comment" })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "harpoon",
+	callback = function()
+		vim.cmd([[syntax match HarpoonDir /^\S\+ \zs.*$/]])
+	end,
+})
 
 vim.keymap.set("n", "<leader>h", function()
 	hp().ui:toggle_quick_menu(hp():list())
