@@ -1,0 +1,20 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defvar
+  tap-time  200
+  hold-time 200
+)
+
+(defsrc
+  caps
+)
+
+(defalias
+  cap   (tap-hold-press $tap-time $hold-time esc lctl)
+)
+
+(deflayer base
+  @cap
+)

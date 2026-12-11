@@ -1,4 +1,5 @@
 packages = [
+    "kanata",
     "nvim",
     "starship",
     "psmux",

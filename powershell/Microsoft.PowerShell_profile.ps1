@@ -1,3 +1,0 @@
-New-Alias j just
-Invoke-Expression (& { (zoxide init powershell | Out-String) })
-Invoke-Expression (&starship init powershell)
