@@ -6,6 +6,7 @@ default_target_type = "symbolic"
 "bash/logos" = "~/logos"
 
 [hyprland.files]
+"hyprland/bash/desktop.sh" = "~/.config/bash/desktop.sh"
 "hyprland/hypr" = "~/.config/hypr"
 "hyprland/matugen" = "~/.config/matugen"
 "hyprland/rofi" = "~/.config/rofi"
@@ -14,6 +15,7 @@ default_target_type = "symbolic"
 "hyprland/waybar" = "~/.config/waybar"
 
 [sway.files]
+"sway/bash/desktop.sh" = "~/.config/bash/desktop.sh"
 
 [kitty.files]
 "kitty" = "~/.config/kitty"

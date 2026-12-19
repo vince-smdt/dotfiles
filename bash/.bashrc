@@ -1,4 +1,4 @@
-[[ $(tty) == /dev/tty1 ]] && exec start-hyprland
+[[ -f ~/.config/bash/desktop.sh ]] && . ~/.config/bash/desktop.sh
 
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
