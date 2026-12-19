@@ -1,9 +1,7 @@
 packages = [
-    "kanata",
+    "windows",
     "nvim",
     "starship",
-    "psmux",
-    "powershell",
 ]
 
 [files]

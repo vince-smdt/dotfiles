@@ -5,42 +5,30 @@ default_target_type = "symbolic"
 "bash/.bashrc" = "~/.bashrc"
 "bash/logos" = "~/logos"
 
-[hypr.files]
-"hypr" = "~/.config/hypr"
+[hyprland.files]
+"hyprland/hypr" = "~/.config/hypr"
+"hyprland/matugen" = "~/.config/matugen"
+"hyprland/rofi" = "~/.config/rofi"
+"hyprland/swaync" = "~/.config/swaync"
+"hyprland/swayosd" = "~/.config/swayosd"
+"hyprland/waybar" = "~/.config/waybar"
+
+[sway.files]
 
 [kitty.files]
 "kitty" = "~/.config/kitty"
 
-[matugen.files]
-"matugen" = "~/.config/matugen"
-
 [nvim.files]
 "nvim" = "~/.config/nvim"
 
-[psmux.files]
-"tmux/tmux.conf" = "~/.psmux.conf"
-
-[rofi.files]
-"rofi" = "~/.config/rofi"
-
 [starship.files]
 "starship/starship.toml" = "~/.config/starship.toml"
-
-[swaync.files]
-"swaync" = "~/.config/swaync"
-
-[swayosd.files]
-"swayosd" = "~/.config/swayosd"
 
 [tmux.files]
 "tmux/tmux.conf" = "~/.config/tmux/tmux.conf"
 "tmux/scripts" = "~/.config/tmux/scripts"
 
-[waybar.files]
-"waybar" = "~/.config/waybar"
-
-[powershell.files]
-"powershell/pwsh_profile.ps1" = "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
-
-[kanata.files]
-"kanata/kanata.kbd" = "~/.config/kanata/kanata.kbd"
+[windows.files]
+"windows/kanata/kanata.kbd" = "~/.config/kanata/kanata.kbd"
+"windows/powershell/pwsh_profile.ps1" = "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
+"tmux/tmux.conf" = "~/.psmux.conf"

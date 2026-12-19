@@ -1,0 +1,8 @@
+packages = [
+  "bash",
+  "sway",
+  "kitty",
+  "nvim",
+  "starship",
+  "tmux",
+]

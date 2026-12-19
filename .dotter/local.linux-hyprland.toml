@@ -1,13 +1,8 @@
 packages = [
   "bash",
-  "hypr",
+  "hyprland",
   "kitty",
-  "matugen",
   "nvim",
-  "rofi",
   "starship",
-  "swaync",
-  "swayosd",
   "tmux",
-  "waybar",
 ]
