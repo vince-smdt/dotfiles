@@ -1,20 +1,16 @@
 [[ -f ~/.config/bash/desktop.sh ]] && . ~/.config/bash/desktop.sh
 
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
-
-eval "$(starship init bash)"
-
 fastfetch --logo ~/logos/bb.txt --logo-padding-left 2
-
-. "$HOME/.cargo/env"
 
 if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ] && [[ $- == *i* ]] && [[ $(tty) != /dev/tty* ]]; then
     tmux attach-session 2>/dev/null || tmux new-session
 fi
 
-export PATH=/home/vince/.opencode/bin:$PATH
-
+eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
-# Created by `pipx` on 2026-05-17 19:48:31
-export PATH="$PATH:/home/vince/.local/bin"
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.cargo/bin"
+
+nt() { nvim +terminal +startinsert; }
