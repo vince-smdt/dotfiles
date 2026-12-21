@@ -50,3 +50,8 @@ end)
 
 -- Floating windows
 vim.o.winborder = "rounded"
+
+-- Filetypes
+vim.filetype.add({
+	pattern = { [".*/sway/.*%.conf"] = "swayconfig" },
+})
