@@ -5,8 +5,8 @@
 # Read `man 5 sway` for a complete reference.
 
 include variables.conf
-include bar.conf
 include output.conf
+include bar.conf
 
 ### Idle configuration
 #
