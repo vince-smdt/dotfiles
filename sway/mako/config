@@ -21,7 +21,6 @@ border-color=#e67e80
 
 [app-name=volume]
 anchor=bottom-center
-outer-margin=0,0,100,0
 default-timeout=1000
 history=0
 layer=overlay

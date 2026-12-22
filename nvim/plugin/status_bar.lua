@@ -13,6 +13,7 @@ require("lualine").setup({
 	options = {
 		section_separators = "",
 		component_separators = "",
+		ignore_focus = { "TelescopePrompt", "harpoon" },
 	},
 	sections = {
 		lualine_a = { "mode" },
