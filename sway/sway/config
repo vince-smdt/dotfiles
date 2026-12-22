@@ -64,7 +64,7 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 
     bindsym $mod+Shift+q kill
     bindsym $mod+b exec $browser
-    bindsym $mod+d exec $menu
+    bindsym $mod+r exec pkill -x $menu || $menu
     bindsym $mod+Return exec $term
 
     # Drag floating windows by holding down $mod and left mouse button.
@@ -170,6 +170,8 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 #
 # Resizing containers:
 #
+set $resize_toggle $mod+Shift+r
+bindsym $resize_toggle mode "resize"
 mode "resize" {
     # left will shrink the containers width
     # right will grow the containers width
@@ -189,8 +191,8 @@ mode "resize" {
     # Return to default mode
     bindsym Return mode "default"
     bindsym Escape mode "default"
+    bindsym $resize_toggle mode "default"
 }
-bindsym $mod+r mode "resize"
 #
 # Utilities:
 #
