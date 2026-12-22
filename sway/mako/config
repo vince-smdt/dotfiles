@@ -1,0 +1,20 @@
+font=IosevkaTerm Nerd Font Mono 12
+anchor=bottom-right
+outer-margin=0,0,10,0
+sort=+time
+max-visible=-1
+default-timeout=5000
+
+# Everforest dark hard
+background-color=#272e33
+text-color=#d3c6aa
+border-color=#a7c080
+progress-color=over #414b50
+
+[urgency=low]
+border-color=#859289
+text-color=#9da9a0
+
+[urgency=critical]
+default-timeout=0
+border-color=#e67e80

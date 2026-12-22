@@ -17,6 +17,7 @@ default_target_type = "symbolic"
 [sway.files]
 "sway/bash/desktop.sh" = "~/.config/bash/desktop.sh"
 "sway/fuzzel" = "~/.config/fuzzel"
+"sway/mako" = "~/.config/mako"
 "sway/sway" = "~/.config/sway"
 
 [kitty.files]
