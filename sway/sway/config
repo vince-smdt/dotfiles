@@ -21,7 +21,7 @@ default_floating_border normal 0
 # Window colors: Everforest Dark Hard
 # TODO: Learn to use multicursor in nvim using below as practice
 # class                 border  background text  indicator child_border
-client.focused          #323b3a #323b3a #d3c6aa #859289 #323b3a
+client.focused          #323b3a #A7C080 #000000 #859289 #323b3a
 client.focused_inactive #2e383c #2e383c #9da9a0 #2e383c #2e383c
 client.unfocused        #272e33 #272e33 #859289 #272e33 #272e33
 client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
@@ -141,8 +141,8 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
     bindsym $mod+e layout toggle split
+    bindsym $mod+m layout toggle tabbed split
 
     # Make the current focus fullscreen
     bindsym $mod+f fullscreen
