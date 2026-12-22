@@ -8,6 +8,19 @@ include variables.conf
 include output.conf
 include bar.conf
 
+font pango:IosevkaTerm Nerd Font Mono 12
+
+default_border normal 0
+default_floating_border normal 0
+
+# Window colors: Everforest Dark Hard
+# TODO: Learn to use multicursor in nvim using below as practice
+# class                 border  background text  indicator child_border
+client.focused          #323b3a #323b3a #d3c6aa #859289 #323b3a
+client.focused_inactive #2e383c #2e383c #9da9a0 #2e383c #2e383c
+client.unfocused        #272e33 #272e33 #859289 #272e33 #272e33
+client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
+
 ### Idle configuration
 #
 # Example configuration:
@@ -45,7 +58,7 @@ include bar.conf
 #
 
     bindsym $mod+Shift+q kill
-    bindsym $mod+b exec firefox
+    bindsym $mod+b exec $browser
     bindsym $mod+d exec $menu
     bindsym $mod+Return exec $term
 
