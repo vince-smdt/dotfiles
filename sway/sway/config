@@ -8,6 +8,11 @@ include variables.conf
 include output.conf
 include bar.conf
 
+# User caps lock instead of super for Mod4
+input type:keyboard {
+    xkb_options caps:super
+}
+
 font pango:IosevkaTerm Nerd Font Mono 12
 
 default_border normal 0
