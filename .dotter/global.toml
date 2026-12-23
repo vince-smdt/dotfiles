@@ -32,6 +32,9 @@ default_target_type = "symbolic"
 [tmux.files]
 "tmux/tmux.conf" = "~/.config/tmux/tmux.conf"
 
+[yazi.files]
+"yazi" = "~/.config/yazi"
+
 [windows.files]
 "windows/kanata/kanata.kbd" = "~/.config/kanata/kanata.kbd"
 "windows/powershell/pwsh_profile.ps1" = "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
