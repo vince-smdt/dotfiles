@@ -64,6 +64,7 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 
     bindsym $mod+Shift+q kill
     bindsym $mod+b exec $browser
+    bindsym $mod+e exec $explorer
     bindsym $mod+r exec pkill -x $menu || $menu
     bindsym $mod+Return exec $term
 
@@ -141,7 +142,7 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
-    bindsym $mod+e layout toggle split
+    # bindsym $mod+e layout toggle split
     bindsym $mod+m layout toggle tabbed split
 
     # Make the current focus fullscreen

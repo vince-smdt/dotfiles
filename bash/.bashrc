@@ -1,3 +1,8 @@
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.cargo/bin"
+export EDITOR="nvim"
+
 [[ -f ~/.config/bash/desktop.sh ]] && . ~/.config/bash/desktop.sh
 
 in_tty() { [[ $(tty) == /dev/tty* ]]; }
@@ -10,11 +15,6 @@ fi
 
 in_tty || eval "$(starship init bash)"
 eval "$(zoxide init bash)"
-
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
-export PATH="$PATH:$HOME/.local/bin"
-export PATH="$PATH:$HOME/.cargo/bin"
-export EDITOR="nvim"
 
 nt() { nvim +terminal +startinsert; }
 y() {
