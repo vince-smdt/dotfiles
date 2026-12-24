@@ -16,9 +16,16 @@ local function escape_normal()
 	return "k"
 end
 
+local function paste()
+	vim.schedule(function()
+		vim.api.nvim_paste(vim.fn.getreg("+"), true, -1)
+	end)
+end
+
 require("better_escape").setup({
 	mappings = {
-		i = { j = { k = escape_insert } },
+		i = { j = { k = escape_insert, v = paste } },
+		t = { j = { v = paste } },
 		n = { j = { k = escape_normal } },
 	},
 })
