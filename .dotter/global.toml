@@ -20,6 +20,9 @@ default_target_type = "symbolic"
 "sway/mako" = "~/.config/mako"
 "sway/sway" = "~/.config/sway"
 
+[fontconfig.files]
+"fontconfig" = "~/.config/fontconfig"
+
 [kitty.files]
 "kitty" = "~/.config/kitty"
 
