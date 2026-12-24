@@ -9,10 +9,6 @@ in_tty() { [[ $(tty) == /dev/tty* ]]; }
 
 fastfetch --logo ~/logos/bb.txt --logo-padding-left 2
 
-if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ] && [[ $- == *i* ]] && ! in_tty; then
-    tmux attach-session 2>/dev/null || tmux new-session
-fi
-
 in_tty || eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
