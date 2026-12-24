@@ -1,6 +1,7 @@
 --- @since 25.5.28
 -- Vendored from https://github.com/dedukun/relative-motions.yazi @ a603d9e
 -- Local change: ya.mgr_emit -> ya.emit (removed in current yazi, see upstream PR #32)
+-- Local change: pass max width to Entity:redraw() (required since yazi #4570)
 -- stylua: ignore
 local MOTIONS_AND_OP_KEYS = {
 	{ on = "0" }, { on = "1" }, { on = "2" }, { on = "3" }, { on = "4" },
@@ -157,8 +158,9 @@ local render_numbers = ya.sync(function(_, mode)
 			linemodes[#linemodes + 1] = Linemode:new(f):redraw()
 
 			local entity = Entity:new(f)
-			entities[#entities + 1] = ui.Line({ Entity:number(i, #self._folder.files, f, hovered_index), entity:redraw() })
-				:style(entity:style())
+			local number = Entity:number(i, #self._folder.files, f, hovered_index)
+			local max = self._area.w - linemodes[#linemodes]:width() - ui.width(number)
+			entities[#entities + 1] = ui.Line({ number, entity:redraw(max) }):style(entity:style())
 		end
 
 		return {
