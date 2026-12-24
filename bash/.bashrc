@@ -5,14 +5,14 @@ export EDITOR="nvim"
 
 [[ -f ~/.config/bash/desktop.sh ]] && . ~/.config/bash/desktop.sh
 
-in_tty() { [[ $(tty) == /dev/tty* ]]; }
-
-fastfetch --logo ~/logos/bb.txt --logo-padding-left 2
-
-in_tty || eval "$(starship init bash)"
+[[ $(tty) == /dev/tty* ]] || eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
-nt() { nvim +terminal +startinsert; }
+alias j=just
+alias ls="eza -la --group-directories-first --icons=auto"
+alias nv=nvim
+alias nt="nvim +terminal +startinsert"
+
 y() {
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 	command yazi "$@" --cwd-file="$tmp"
@@ -20,6 +20,5 @@ y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
-j() { just; }
 
-unset -f in_tty
+fastfetch --logo ~/logos/bb.txt --logo-padding-left 2
