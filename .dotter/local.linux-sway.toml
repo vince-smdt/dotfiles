@@ -2,6 +2,7 @@ packages = [
   "bash",
   "sway",
   "fontconfig",
+  "impala",
   "kitty",
   "nvim",
   "starship",
