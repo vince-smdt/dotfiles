@@ -23,6 +23,9 @@ default_target_type = "symbolic"
 [fontconfig.files]
 "fontconfig" = "~/.config/fontconfig"
 
+[fastfetch.files]
+"fastfetch" = "~/.config/fastfetch"
+
 [impala.files]
 "impala" = "~/.config/impala"
 

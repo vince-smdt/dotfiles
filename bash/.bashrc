@@ -21,4 +21,4 @@ y() {
 	command rm -f -- "$tmp"
 }
 
-fastfetch --logo ~/logos/bb.txt --logo-padding-left 2
+fastfetch

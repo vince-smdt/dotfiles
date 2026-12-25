@@ -1,6 +1,7 @@
 packages = [
   "bash",
   "sway",
+  "fastfetch",
   "fontconfig",
   "impala",
   "kitty",
