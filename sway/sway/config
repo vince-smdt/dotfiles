@@ -8,8 +8,8 @@ include variables.conf
 include output.conf
 include bar.conf
 
-# User caps lock instead of super for Mod4
 input type:keyboard {
+    xkb_layout "us,ca"
     xkb_options caps:super
 }
 
@@ -145,13 +145,16 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     bindsym $mod+m layout toggle tabbed split
 
     # Make the current focus fullscreen
-    bindsym $mod+f fullscreen
+    bindsym $mod+Shift+f fullscreen
 
     # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+f floating toggle
 
     # Swap focus between the tiling area and the floating area
-    bindsym $mod+space focus mode_toggle
+    bindsym $mod+Shift+space focus mode_toggle
+
+    # Switch keyboard layout
+    bindsym $mod+space input type:keyboard xkb_switch_layout next
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
