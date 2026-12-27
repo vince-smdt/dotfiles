@@ -157,7 +157,7 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     bindsym $mod+space input type:keyboard xkb_switch_layout next
 
     # Move focus to the parent container
-    bindsym $mod+a focus parent
+    # bindsym $mod+a focus parent
 #
 # Resizing containers:
 #
@@ -211,8 +211,12 @@ mode "resize" {
     bindsym $mod+Ctrl+p exec grimshot --notify savecopy active
     bindsym $mod+Alt+p exec grimshot --notify savecopy output
 
+    # Zoom app
     bindsym $mod+z exec grim -t ppm - | wzoom
     bindsym $mod+Shift+z exec grim -t ppm - | wzoom window.mode=window
+
+    # Annotate image
+    bindsym $mod+a exec ~/.config/sway/scripts/annotate.sh
 
 
 include /etc/sway/config.d/*

@@ -19,6 +19,10 @@ text-color=#9da9a0
 default-timeout=0
 border-color=#e67e80
 
+# notify-send -c warning
+[category=warning]
+border-color=#dbbc7f
+
 [app-name=volume]
 anchor=bottom-center
 default-timeout=1000

@@ -2,11 +2,8 @@ packages = [
   "bash",
   "sway",
   "fastfetch",
-  "fontconfig",
-  "impala",
   "kitty",
   "nvim",
   "starship",
   "tmux",
-  "yazi",
 ]
