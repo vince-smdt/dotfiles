@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Cisco Secure Client
+Comment=Connect to a private network using the Cisco Secure Client
+Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 /opt/cisco/secureclient/bin/vpnui
+Icon=cisco-secure-client
+Terminal=false
+Encoding=UTF-8
+StartupNotify=true
+X-Desktop-File-Install-Version=0.26

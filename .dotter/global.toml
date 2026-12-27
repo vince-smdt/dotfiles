@@ -27,6 +27,9 @@ default_target_type = "symbolic"
 "sway/xdg-desktop-portal-termfilechooser" = "~/.config/xdg-desktop-portal-termfilechooser"
 "sway/yazi" = "~/.config/yazi"
 
+[cisco.files]
+"cisco/com.cisco.secureclient.gui.desktop" = "~/.local/share/applications/com.cisco.secureclient.gui.desktop"
+
 [fastfetch.files]
 "fastfetch" = "~/.config/fastfetch"
 
