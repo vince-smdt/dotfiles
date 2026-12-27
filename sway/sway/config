@@ -211,5 +211,8 @@ mode "resize" {
     bindsym $mod+Ctrl+p exec grimshot --notify savecopy active
     bindsym $mod+Alt+p exec grimshot --notify savecopy output
 
+    bindsym $mod+z exec grim -t ppm - | wzoom
+    bindsym $mod+Shift+z exec grim -t ppm - | wzoom window.mode=window
+
 
 include /etc/sway/config.d/*

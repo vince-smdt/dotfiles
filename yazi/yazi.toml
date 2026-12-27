@@ -1,0 +1,15 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[opener]
+wzoom = [
+	{ run = "wzoom window.mode=window %s1", desc = "wzoom", for = "linux", orphan = true },
+]
+wzoom-svg = [
+	{ run = "rsvg-convert -a -w 3840 -h 2160 %s1 | wzoom window.mode=window", desc = "wzoom", for = "linux", orphan = true },
+]
+
+[open]
+prepend_rules = [
+	{ mime = "image/{png,jpeg,webp,gif,portable-pixmap}", use = [ "wzoom", "open", "reveal" ] },
+	{ mime = "image/svg+xml", use = [ "wzoom-svg", "open", "reveal" ] },
+]

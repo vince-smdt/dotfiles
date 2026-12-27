@@ -19,6 +19,7 @@ default_target_type = "symbolic"
 "sway/fuzzel" = "~/.config/fuzzel"
 "sway/mako" = "~/.config/mako"
 "sway/sway" = "~/.config/sway"
+"sway/wzoom" = "~/.config/wzoom"
 
 [fontconfig.files]
 "fontconfig" = "~/.config/fontconfig"
