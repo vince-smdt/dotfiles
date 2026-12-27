@@ -1,28 +1,26 @@
 [zoom]
-step = 1.25        # zoom factor per scroll step
-smoothing_ms = 150 # duration of the zoom animation
-min = 0.5          # minimum zoom, relative to the starting size, also sets the pan limits
-max = 64.0         # maximum zoom factor
+step = 1.25
+smoothing_ms = 150
+min = 0.5
+max = 64.0
 
 [pan]
-glide_ms = 300     # how long the image keeps moving after a drag, 0 to turn it off
+glide_ms = 300
 
 [flashlight]
-radius = 150       # radius of the bright circle in pixels
-step = 1.25        # radius factor per scroll step with Ctrl held
-smoothing_ms = 150 # duration of the resize animation
-toggle_ms = 250    # duration of the opening and closing animation, 0 to turn it off
-darkness = 0.8     # darkness ratio outside the circle, from 0 to 1
+radius = 150
+step = 1.25
+smoothing_ms = 150
+toggle_ms = 250
+darkness = 0.8
 
 [picker]
-copy_command = ["wl-copy"]  # program that receives the color on stdin
-close_after_copy = false    # quit after copying a color
-font = "monospace"          # font family
-font_size = 16              # in pixels
+copy_command = ["wl-copy"]
+font = "monospace"
+font_size = 16
 
-# Key names are the same as for bindsym in Sway.
 [keys]
 quit = ["Escape", "q"]
-reset_zoom = ["r"]  # reset the zoom and position
-flashlight = ["f"]  # turn the flashlight on or off
-picker = ["p"]      # turn the color picker on or off
+reset_zoom = ["r"]
+flashlight = ["f"]
+picker = ["p"]
