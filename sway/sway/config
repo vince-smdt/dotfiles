@@ -13,6 +13,11 @@ input type:keyboard {
     xkb_options caps:super
 }
 
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+
 for_window [app_id=".*"] title_format "%app_id"
 for_window [class=".*"] title_format "%class"
 
@@ -95,6 +100,10 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
+
+    # Cycle through tabs
+    bindsym $mod+Tab focus next
+    bindsym $mod+Shift+Tab focus prev
 
     # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+$left move left

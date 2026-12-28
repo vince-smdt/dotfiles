@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-red="#e67e80"
+aqua="#83c092"
 green="#a7c080"
-blue="#7fbbb3"
+red="#e67e80"
 
 echo '{"version": 1}'
 echo '['
@@ -12,9 +12,9 @@ while true; do
         English*) layout="EN" ;;
         French*) layout="FR" ;;
     esac
-    layout="<span color='$blue'>$layout</span>"
+    layout="<span color='$aqua'>$layout</span>"
 
-    mic_status="Mic: $(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "<span color='$red'>Muted</span>" || echo "<span color='$green'>Not Muted</span>")"
+    mic_status="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "<span color='$red'>Mic: Muted</span>" || echo "<span color='$green'>Mic: Not Muted</span>")"
     datetime=$(date +'%Y-%m-%d %H:%M:%S')
 
     status="$mic_status | $datetime | $layout "
