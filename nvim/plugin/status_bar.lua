@@ -1,5 +1,5 @@
 vim.pack.add({
-	"https://github.com/nvim-lualine/lualine.nvim",
+	{ src = GH .. "nvim-lualine/lualine.nvim" },
 })
 
 local function filename_fmt(str)
