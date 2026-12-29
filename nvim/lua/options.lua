@@ -25,7 +25,7 @@ vim.o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
 -- Command area
-vim.o.cmdheight = 0
+vim.o.cmdheight = 1
 vim.o.showmode = false
 require("vim._core.ui2").enable({
 	msg = { targets = "msg" },

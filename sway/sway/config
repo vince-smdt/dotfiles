@@ -71,8 +71,8 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 #
 
     bindsym $mod+Shift+q kill
-    bindsym $mod+b exec $browser
-    bindsym $mod+r exec pkill -x $menu || $menu
+    bindsym $mod+Period exec $browser
+    bindsym $mod+Slash exec pkill -x $menu || $menu
     bindsym $mod+Return exec $term
 
     # Drag floating windows by holding down $mod and left mouse button.
@@ -81,6 +81,9 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     # Change normal to inverse to use left mouse button for resizing and right
     # mouse button for dragging.
     floating_modifier $mod normal
+
+    # Switch keyboard layout
+    bindsym $mod+space input type:keyboard xkb_switch_layout next
 
     # Reload the configuration file
     bindsym $mod+Shift+c reload
@@ -148,12 +151,13 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    # bindsym $mod+b splith
-    # bindsym $mod+v splitv
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+    bindsym $mod+n split none
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
-    # bindsym $mod+e layout toggle split
+    bindsym $mod+e layout toggle split
     bindsym $mod+m layout toggle tabbed split
 
     # Make the current focus fullscreen
@@ -165,9 +169,6 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
     # Swap focus between the tiling area and the floating area
     bindsym $mod+Shift+space focus mode_toggle
 
-    # Switch keyboard layout
-    bindsym $mod+space input type:keyboard xkb_switch_layout next
-
     # Move focus to the parent container
     # bindsym $mod+a focus parent
 #
@@ -176,22 +177,31 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 set $resize_toggle $mod+Shift+r
 bindsym $resize_toggle mode "resize"
 mode "resize" {
-    # left will shrink the containers width
-    # right will grow the containers width
-    # up will shrink the containers height
-    # down will grow the containers height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
+    set $small_resize_px 10px
+    set $big_resize_px 50px
 
-    # Ditto, with arrow keys
-    bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
+    # Small resize
+    bindsym $left resize shrink width $small_resize_px
+    bindsym $down resize grow height $small_resize_px
+    bindsym $up resize shrink height $small_resize_px
+    bindsym $right resize grow width $small_resize_px
 
-    # Return to default mode
+    bindsym Left resize shrink width $small_resize_px
+    bindsym Down resize grow height $small_resize_px
+    bindsym Up resize shrink height $small_resize_px
+    bindsym Right resize grow width $small_resize_px
+
+    # Big resize
+    bindsym $left+Shift resize shrink width $big_resize_px
+    bindsym $down+Shift resize grow height $big_resize_px
+    bindsym $up+Shift resize shrink height $big_resize_px
+    bindsym $right+Shift resize grow width $big_resize_px
+
+    bindsym Left+Shift resize shrink width $big_resize_px
+    bindsym Down+Shift resize grow height $big_resize_px
+    bindsym Up+Shift resize shrink height $big_resize_px
+    bindsym Right+Shift resize grow width $big_resize_px
+
     bindsym Return mode "default"
     bindsym Escape mode "default"
     bindsym $resize_toggle mode "default"
@@ -218,10 +228,10 @@ mode "resize" {
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
     # Screenshots with grimshot
-    bindsym $mod+p exec grimshot --notify copy area
-    bindsym $mod+Shift+p exec grimshot --notify savecopy area
-    bindsym $mod+Ctrl+p exec grimshot --notify savecopy active
-    bindsym $mod+Alt+p exec grimshot --notify savecopy output
+    bindsym $mod+p exec grimshot --freeze --notify copy area
+    bindsym $mod+Shift+p exec grimshot --freeze --notify savecopy area
+    bindsym $mod+Ctrl+p exec grimshot --freeze --notify savecopy active
+    bindsym $mod+Alt+p exec grimshot --freeze --notify savecopy output
 
     # Zoom app
     bindsym $mod+z exec grim -t ppm - | wzoom
