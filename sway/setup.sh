@@ -41,19 +41,20 @@ fi
 
 sudo pacman -Syu --needed "${packages[@]}"
 
-sudo systemctl enable iwd.service
+sudo systemctl enable iwd.service systemd-networkd.service systemd-resolved.service --now
 
 systemctl --user daemon-reload
 systemctl --user enable --now "${units[@]}"
 
 cat <<'EOF'
 
-Reboot to start iwd.
-
 TODO
 Not handled by this script:
-  - Wi-Fi: disable NetworkManager if it is enabled, and make sure something does DHCP
-    (systemd-networkd, or EnableNetworkConfiguration=true in /etc/iwd/main.conf)
+  - Wi-Fi: disable NetworkManager if it is enabled
+  - DHCP: set DHCP=yes under [Network] in the wlan and ethernet .network files
+    in /etc/systemd/network (create them if missing), then restart systemd-networkd
+  - DNS: if /etc/resolv.conf isn't a symlink to stub-resolv.conf, run:
+    sudo ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
   - AUR: xdg-desktop-portal-termfilechooser-hunkyburrito-git (yazi file picker)
   - Built from source: wzoom, wayfreeze (used by the zoom and screenshot keybinds)
   - ~/.ssh/config: add "AddKeysToAgent yes" to load keys into the agent on first use
