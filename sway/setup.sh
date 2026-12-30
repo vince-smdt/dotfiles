@@ -48,14 +48,13 @@ systemctl --user enable --now "${units[@]}"
 
 cat <<'EOF'
 
-TODO
-Not handled by this script:
+TODO:
   - Wi-Fi: disable NetworkManager if it is enabled
   - DHCP: set DHCP=yes under [Network] in the wlan and ethernet .network files
     in /etc/systemd/network (create them if missing), then restart systemd-networkd
   - DNS: if /etc/resolv.conf isn't a symlink to stub-resolv.conf, run:
     sudo ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-  - AUR: xdg-desktop-portal-termfilechooser-hunkyburrito-git (yazi file picker)
-  - Built from source: wzoom, wayfreeze (used by the zoom and screenshot keybinds)
+  - AUR: xdg-desktop-portal-termfilechooser-hunkyburrito-git, wayfreeze
+  - Built from source: wzoom
   - ~/.ssh/config: add "AddKeysToAgent yes" to load keys into the agent on first use
 EOF
