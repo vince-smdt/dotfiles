@@ -7,7 +7,7 @@ packages=(
     base-devel git unzip
 
     # Sway desktop
-    sway-contrib xorg-xwayland fuzzel mako satty
+    sway-contrib swaylock xorg-xwayland fuzzel mako satty
     xdg-utils xdg-desktop-portal-wlr
 
     # Audio, media, brightness

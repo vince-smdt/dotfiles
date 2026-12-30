@@ -1,0 +1,40 @@
+# Everforest dark hard
+ignore-empty-password
+show-failed-attempts
+indicator-idle-visible
+
+font=monospace
+font-size=48
+indicator-radius=100
+indicator-thickness=8
+
+color=272e33
+line-uses-inside
+
+# Idle / typing
+inside-color=272e33
+ring-color=414b50
+separator-color=272e33
+text-color=d3c6aa
+key-hl-color=a7c080
+bs-hl-color=e69875
+
+# Checking password
+inside-ver-color=272e33
+ring-ver-color=7fbbb3
+text-ver-color=7fbbb3
+
+# Wrong password
+inside-wrong-color=272e33
+ring-wrong-color=e67e80
+text-wrong-color=e67e80
+
+# Cleared
+inside-clear-color=272e33
+ring-clear-color=dbbc7f
+text-clear-color=dbbc7f
+
+# Keyboard layout
+layout-bg-color=272e33
+layout-border-color=00000000
+layout-text-color=83c092
