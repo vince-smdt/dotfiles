@@ -16,9 +16,17 @@ while true; do
 
     mic_status="Mic: $(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "<span color='$red'>Muted</span>" || echo "<span color='$green'>Not Muted</span>") | "
 
+    battery=""
+    capacity=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n 1)
+    if [[ -n $capacity ]]; then
+        color=$green
+        ((capacity <= 20)) && color=$red
+        battery="Battery: <span color='$color'>$capacity%</span> | "
+    fi
+
     datetime="$(date +'%Y-%m-%d %H:%M:%S') | "
 
-    status="$mic_status$datetime$layout "
+    status="$mic_status$battery$datetime$layout "
 
     echo "[{\"full_text\": \"$status\", \"markup\": \"pango\"}],"
     sleep 0.25
