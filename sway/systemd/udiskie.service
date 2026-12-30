@@ -1,0 +1,11 @@
+[Unit]
+Description=Automount removable drives with udiskie
+Documentation=man:udiskie(8)
+
+[Service]
+ExecStart=/usr/bin/udiskie --automount --notify --no-tray
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

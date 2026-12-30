@@ -15,7 +15,7 @@ input type:keyboard {
 
 input type:pointer {
     accel_profile flat
-    pointer_accel 0
+    pointer_accel -0.25
 }
 
 for_window [app_id=".*"] title_format "%app_id"

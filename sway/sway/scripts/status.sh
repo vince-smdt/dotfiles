@@ -14,10 +14,11 @@ while true; do
     esac
     layout="<span color='$aqua'>$layout</span>"
 
-    mic_status="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "<span color='$red'>Mic: Muted</span>" || echo "<span color='$green'>Mic: Not Muted</span>")"
-    datetime=$(date +'%Y-%m-%d %H:%M:%S')
+    mic_status="Mic: $(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "<span color='$red'>Muted</span>" || echo "<span color='$green'>Not Muted</span>") | "
 
-    status="$mic_status | $datetime | $layout "
+    datetime="$(date +'%Y-%m-%d %H:%M:%S') | "
+
+    status="$mic_status$datetime$layout "
 
     echo "[{\"full_text\": \"$status\", \"markup\": \"pango\"}],"
     sleep 0.25
