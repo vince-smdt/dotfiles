@@ -23,7 +23,7 @@ border-color=#e67e80
 [category=warning]
 border-color=#dbbc7f
 
-[app-name=volume]
+[app-name=osd]
 anchor=bottom-center
 default-timeout=1000
 history=0

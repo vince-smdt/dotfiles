@@ -29,7 +29,7 @@ volume_percent=$(awk '{ printf "%.0f", $2 * 100 }' <<< "$sink_state")
 label="Volume $volume_percent%"
 [[ $sink_state == *MUTED* ]] && label="Volume muted"
 
-notify-send -a volume \
+notify-send -a osd \
     -h string:x-canonical-private-synchronous:volume \
     -h "int:value:$volume_percent" \
     "$label"
