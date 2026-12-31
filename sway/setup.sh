@@ -14,6 +14,9 @@ packages=(
     pipewire-alsa pipewire-jack pipewire-pulse
     wireplumber playerctl brightnessctl
 
+    # Power modes
+    power-profiles-daemon
+
     # Apps
     firefox kitty yazi librsvg impala iwd
     neovim tree-sitter-cli ripgrep fd
@@ -42,6 +45,7 @@ fi
 sudo pacman -Syu --needed "${packages[@]}"
 
 sudo systemctl enable iwd.service systemd-networkd.service systemd-resolved.service --now
+sudo systemctl enable power-profiles-daemon.service --now
 
 systemctl --user daemon-reload
 systemctl --user enable --now "${units[@]}"

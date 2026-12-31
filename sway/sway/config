@@ -42,6 +42,9 @@ exec swayidle -w \
          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
          before-sleep 'swaylock -f'
 
+# Switch to power saver on low battery
+exec ~/.config/sway/scripts/low_battery.sh
+
 ### Input configuration
 #
 # Example configuration:
@@ -224,6 +227,9 @@ mode "resize" {
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/scripts/brightness.sh down 5
     bindsym --locked XF86MonBrightnessUp exec ~/.config/sway/scripts/brightness.sh up 5
+
+    # Cycle through power profiles
+    bindsym --locked $mod+F10 exec ~/.config/sway/scripts/power_profile.sh
 
     # Screenshots with grimshot
     bindsym $mod+p exec grimshot --freeze --notify copy area
