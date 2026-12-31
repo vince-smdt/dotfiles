@@ -11,3 +11,10 @@ vim.keymap.set("i", "{<CR>", "{<CR>}<Esc>O", { desc = "Auto-close brace block" }
 
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 vim.keymap.set("n", "<leader>O", vim.diagnostic.open_float, { desc = "Open diagnostic float" })
+
+vim.keymap.set("n", "<leader>yp", function()
+	vim.fn.setreg("+", vim.fn.expand("%:p"))
+end, { desc = "[Y]ank full [P]ath" })
+vim.keymap.set("n", "<leader>yr", function()
+	vim.fn.setreg("+", vim.fn.expand("%:."))
+end, { desc = "[Y]ank [R]elative path" })

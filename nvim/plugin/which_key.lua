@@ -14,6 +14,7 @@ local function setup()
 			{ "<leader>t", group = "[T]oggle" },
 			{ "<leader>g", group = "[G]it" },
 			{ "<leader>d", group = "[D]ebug" },
+			{ "<leader>y", group = "[Y]ank path" },
 		},
 	})
 end
