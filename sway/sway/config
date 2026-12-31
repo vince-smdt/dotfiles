@@ -18,6 +18,14 @@ input type:pointer {
     pointer_accel -0.25
 }
 
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+}
+
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
 for_window [app_id=".*"] title_format "%app_id"
 for_window [class=".*"] title_format "%class"
 
@@ -44,24 +52,6 @@ exec swayidle -w \
 
 # Switch to power saver on low battery
 exec ~/.config/sway/scripts/low_battery.sh
-
-### Input configuration
-#
-# Example configuration:
-#
-#   input type:touchpad {
-#       dwt enabled
-#       tap enabled
-#       natural_scroll enabled
-#       middle_emulation enabled
-#   }
-#
-#   input type:keyboard {
-#       xkb_layout "eu"
-#   }
-#
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
 
 ### Key bindings
 #
