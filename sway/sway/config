@@ -44,11 +44,8 @@ client.urgent           #e67e80 #e67e80 #272e33 #e67e80 #e67e80
 
 ### Idle configuration
 #
-# Lock after 5 minutes, turn displays off after 10, and lock before sleep.
-exec swayidle -w \
-         timeout 300 'swaylock -f' \
-         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f'
+# Lock, screen off and suspend times are set in this script
+exec_always ~/.config/sway/scripts/idle.sh
 
 # Switch to power saver on low battery
 exec ~/.config/sway/scripts/low_battery.sh
