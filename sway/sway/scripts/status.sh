@@ -7,6 +7,9 @@ source ~/.config/sway/scripts/battery_threshold.sh
 aqua="#83c092"
 green="#a7c080"
 red="#e67e80"
+blue="#7fbbb3"
+purple="#d699b6"
+yellow="#dbbc7f"
 
 mic() {
     if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
@@ -14,6 +17,32 @@ mic() {
     else
         echo "Mic: <span color='$green'>Not Muted</span> | "
     fi
+}
+
+# Wi-Fi reception in percent: -100 dBm is 0%, -50 dBm and above is 100%
+wifi_signal() {
+    local station
+    station=$(busctl tree --list net.connman.iwd 2>/dev/null | grep -m 1 -E '^/net/connman/iwd/[0-9]+/[0-9]+$')
+    [[ -n $station ]] || return
+    busctl --json=short call net.connman.iwd "$station" net.connman.iwd.StationDiagnostic GetDiagnostics 2>/dev/null |
+        jq -r '.data[0] | (.AverageRSSI // .RSSI // empty).data | [[(. + 100) * 2, 0] | max, 100] | min'
+}
+
+network() {
+    local name signal color=$green
+    # First connected interface, Ethernet before Wi-Fi. Wi-Fi names are escaped for the bar
+    name=$(networkctl --json=short list 2>/dev/null | jq -r '
+        [.Interfaces[] | select(.OperationalState == "routable" and .Kind == null)]
+        | (map(select(.Type == "ether")) + map(select(.Type == "wlan")))[0] // empty
+        | if .Type == "ether" then "Ethernet" else .SSID // "Wi-Fi" end
+        | gsub("[\\\\[:cntrl:]]"; "") | @html')
+    if [[ -z $name ]]; then
+        name="Disconnected" color=$red
+    elif [[ $name != Ethernet ]]; then
+        signal=$(wifi_signal)
+        name+=${signal:+ ($signal%)}
+    fi
+    echo "Network: <span color='$color'>$name</span> | "
 }
 
 battery() {
@@ -25,13 +54,18 @@ battery() {
 }
 
 power() {
-    local profile
+    local profile color=$aqua
     # Prints: s "power-saver". Much faster than powerprofilesctl
     profile=$(busctl get-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles \
         org.freedesktop.UPower.PowerProfiles ActiveProfile 2>/dev/null | cut -d '"' -f 2)
     [[ -n $profile ]] || return
+    case "$profile" in
+        power-saver) color=$blue ;;
+        balanced) color=$purple ;;
+        performance) color=$yellow ;;
+    esac
     profile=${profile//-/ }
-    echo "Power: <span color='$aqua'>${profile^}</span> | "
+    echo "Power: <span color='$color'>${profile^}</span> | "
 }
 
 layout() {
@@ -45,7 +79,7 @@ layout() {
 }
 
 refresh() {
-    before_time="$(mic)$(battery)$(power)"
+    before_time="$(mic)$(network)$(battery)$(power)"
     after_time="$(layout)"
 }
 
@@ -60,8 +94,10 @@ listen() {
     trap 'kill $(jobs -p) 2>/dev/null; exit' TERM
     swaymsg -m -t subscribe '["input"]' &                                            # layout
     pactl subscribe | grep --line-buffered -E "on (source|server) " &                # mic
-    dbus-monitor --system "type='signal',path_namespace='/org/freedesktop/UPower'" & # battery, power
-    while sleep 30; do echo; done &                                                  # in case an event is missed
+    dbus-monitor --system \
+        "type='signal',path_namespace='/org/freedesktop/UPower'" \
+        "type='signal',path_namespace='/org/freedesktop/network1'" &                 # battery, power, network
+    while sleep 10; do echo; done &                                                  # Wi-Fi signal, missed events
     wait
 }
 
