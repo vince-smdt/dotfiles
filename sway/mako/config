@@ -4,6 +4,7 @@ outer-margin=0,0,10,0
 sort=+time
 max-visible=-1
 default-timeout=5000
+layer=overlay
 
 # Everforest dark hard
 background-color=#272e33
@@ -27,5 +28,4 @@ border-color=#dbbc7f
 anchor=bottom-center
 default-timeout=1000
 history=0
-layer=overlay
 text-alignment=center
