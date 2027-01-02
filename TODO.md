@@ -7,6 +7,29 @@ The entry disables WebKitGTK's DMABUF renderer, which breaks the login window on
 Note:
 Packages to install for sway setup, setup script?
 
+# Setup improvements
+- [ ] Set up the iwd configuration automatically in `sway/setup.sh`
+- [ ] Mention the packages to install by hand before the repo can be cloned and `sway/setup.sh` run
+      (also in the README, since the script can't be read before cloning):
+  - `sudo`, installed as root before setting up the main user (see below)
+  - `git`, to clone the repo
+  - `openssh`, to generate the SSH key
+  - `sway` and `firefox`, to add the SSH key to GitHub from the laptop
+    (or only `github-cli`: `gh auth login` works from a terminal)
+  - `xdg-utils`, only so `gh auth login` can open the browser by itself
+    (otherwise open https://github.com/login/device on any device and enter the code)
+  - `wl-clipboard`, to copy the SSH key from the terminal: `wl-copy < ~/.ssh/id_ed25519.pub`
+  - `foot`, the terminal in sway's default config (`Super+Enter`), needed until the dotfiles are deployed
+  - `base-devel` and `rustup`, to build dotter. Run `rustup default stable` before `cargo install dotter`,
+    rustup doesn't install a toolchain by itself
+- [ ] Fix the swaylock text, it's too big and clips out of the circle: lower `font-size` (48) or raise
+      `indicator-radius` (100) in `sway/swaylock/config`
+- [ ] Document creating the main user in the README (run as root on a fresh install):
+  - Create the user in the wheel group: `useradd -m -G wheel -s /bin/bash <user>`, then `passwd <user>`
+    (existing user: `usermod -aG wheel <user>`)
+  - Give the wheel group all rights: run `EDITOR=nvim visudo` and uncomment `%wheel ALL=(ALL:ALL) ALL`
+  - Log in as that user and check with `sudo whoami`, it should print `root`
+
 # Laptop setup
 
 ## Install
