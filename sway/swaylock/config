@@ -4,8 +4,8 @@ show-failed-attempts
 indicator-idle-visible
 
 font=monospace
-font-size=48
-indicator-radius=100
+font-size=36
+indicator-radius=150
 indicator-thickness=8
 
 color=272e33
