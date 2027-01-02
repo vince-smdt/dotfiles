@@ -4,7 +4,7 @@ set -euo pipefail
 
 packages=(
     # Build tools
-    base-devel git unzip
+    base-devel clang git unzip
 
     # Sway desktop
     sway-contrib swaylock swayidle xorg-xwayland fuzzel mako satty

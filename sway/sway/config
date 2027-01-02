@@ -1,30 +1,9 @@
-# Default config for sway
-#
-# Copy this to ~/.config/sway/config and edit it to your liking.
-#
 # Read `man 5 sway` for a complete reference.
 
 include variables.conf
 include output.conf
+include input.conf
 include bar.conf
-
-input type:keyboard {
-    xkb_layout "us,ca"
-    xkb_options caps:super
-}
-
-input type:pointer {
-    accel_profile flat
-    pointer_accel -0.25
-}
-
-input type:touchpad {
-    tap enabled
-    natural_scroll enabled
-}
-
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
 
 for_window [app_id=".*"] title_format "%app_id"
 for_window [class=".*"] title_format "%class"
@@ -54,7 +33,6 @@ exec ~/.config/sway/scripts/low_battery.sh
 #
 # Basics:
 #
-
     bindsym $mod+Shift+q kill
     bindsym $mod+Period exec $browser
     bindsym $mod+Slash exec pkill -x $menu || $menu

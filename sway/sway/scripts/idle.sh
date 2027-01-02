@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-screen_off_if_locked_after() {
 # Lock, turn the screen off and suspend when idle.
 
 # All values are in seconds without any input

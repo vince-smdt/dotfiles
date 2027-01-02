@@ -33,16 +33,18 @@ Packages to install for sway setup, setup script?
 # Laptop setup
 
 ## Install
-- [ ] `sudo pacman -Syu --needed git base-devel rustup`, `rustup default stable`, `cargo install dotter`
-- [ ] Clone the repo to `~/dotfiles`
-- [ ] Copy `.dotter/local.linux-sway.toml` to `.dotter/local.toml` (add `"cisco"` if the VPN is needed)
-- [ ] `dotter deploy --dry-run`, then `dotter deploy` (`--force` replaces existing files such as `~/.bashrc`)
-- [ ] Run `sway/setup.sh` (starts iwd, so Wi-Fi through NetworkManager may drop)
+- [x] `sudo pacman -Syu --needed git base-devel rustup`, `rustup default stable`, `cargo install dotter`
+- [x] Clone the repo to `~/dotfiles`
+- [x] Copy `.dotter/local.linux-sway.toml` to `.dotter/local.toml`
+- [x] `dotter deploy --dry-run`, then `dotter deploy` (`--force` replaces existing files such as `~/.bashrc`)
+- [x] Run `sway/setup.sh` (starts iwd, so Wi-Fi through NetworkManager may drop)
+- [x] Add cisco VPN, test it
 
 ## Network
-- [ ] Disable NetworkManager if enabled: `sudo systemctl disable --now NetworkManager`
-- [ ] Set `DHCP=yes` under `[Network]` in the wlan and ethernet files in `/etc/systemd/network`, then restart systemd-networkd
-- [ ] If `/etc/resolv.conf` isn't a symlink to `stub-resolv.conf`: `sudo ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
+- [x] Disable NetworkManager if enabled: `sudo systemctl disable --now NetworkManager`
+- [x] Set `DHCP=yes` under `[Network]` in the wlan and ethernet files in `/etc/systemd/network`, then restart systemd-networkd
+- [x] If `/etc/resolv.conf` isn't a symlink to `stub-resolv.conf`: `sudo ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
+- [x] Setup ethernet, test ethernet.
 - [ ] Set up eduroam (see below), while there is another way to get online
 
 ### eduroam
@@ -81,26 +83,32 @@ Notes:
 - Embed the certificate or store it outside of `/home`, iwd can't read files there
 
 ## Security
-- [ ] Set up ufw: install it, `sudo ufw default deny incoming`, `sudo ufw default allow outgoing`, `sudo ufw enable`, `sudo systemctl enable --now ufw`
-- [ ] Add `AddKeysToAgent yes` to `~/.ssh/config`
+- [x] Set up ufw: install it, `sudo ufw default deny incoming`, `sudo ufw default allow outgoing`, `sudo ufw enable`, `sudo systemctl enable --now ufw`
+- [x] Add `AddKeysToAgent yes` to `~/.ssh/config`
 
 ## Apps
-- [ ] AUR: `wayfreeze` (screenshot keybinds), `xdg-desktop-portal-termfilechooser-hunkyburrito-git` (yazi file picker)
-- [ ] Build `wzoom` from source
-- [ ] Install the nvim tools through Mason: clangd, basedpyright, lua-language-server, clang-format, stylua, codelldb
+- [x] AUR: `wayfreeze` (screenshot keybinds), `xdg-desktop-portal-termfilechooser-hunkyburrito-git` (yazi file picker)
+- [x] Build `wzoom` from source
+- [x] Install the nvim tools through Mason: clangd, basedpyright, lua-language-server, clang-format, stylua, codelldb
+- [ ] nvim add some code to automatically build `telescope-fzf-native`
 
 ## Intel
-- [ ] Install `intel-media-driver` and `libva-utils`, check that `vainfo` lists H264 and VP9
-- [ ] Check hardware video decoding in Firefox (`about:support`, Media section)
-- [ ] Make sure `intel-ucode` is installed
-- [ ] Install `sof-firmware` if the speakers or mic don't work
-- [ ] Install `vulkan-intel` if needed for games or other Vulkan apps
+- [x] Install `intel-media-driver` and `libva-utils`, check that `vainfo` lists H264 and VP9
+- [x] Check hardware video decoding in Firefox (`about:support`, Media section)
+- [x] Make sure `intel-ucode` is installed
+- [x] Install `sof-firmware` if the speakers or mic don't work
+- [x] Install `vulkan-intel` if needed for games or other Vulkan apps
+- [x] Have to enable these services: `systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber.service`
 
 ## Hardware
-- [ ] Add `output eDP-1 scale <value>` to `sway/sway/output.conf`, then check font sizes
-- [ ] Touchpad: tapping, scrolling, ignoring the palm while typing
-- [ ] Brightness keys and popup
-- [ ] `$mod+F10`, and battery level updates in the bar
-- [ ] Switch to power saver at 20%, and back when plugged in
-- [ ] Lock on lid close
-- [ ] Idle times (`sway/sway/scripts/idle.sh`): lock, screen off, suspend on battery
+- [x] Add `output eDP-1 scale <value>` to `sway/sway/output.conf`, then check font sizes
+- [x] Touchpad: tapping, scrolling
+- [x] Brightness keys and popup
+- [x] `$mod+F10`, and battery level updates in the bar
+- [x] Switch to power saver at 20%, and back when plugged in
+- [x] Lock on lid close
+- [x] Idle times (`sway/sway/scripts/idle.sh`): lock, screen off, suspend on battery
+
+## Unordered
+- [x] Add whether battery is charging in sway bar
+- [x] Shorten param/thing name in swaybar (battery -> BAT or smth)

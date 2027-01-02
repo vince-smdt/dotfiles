@@ -13,9 +13,9 @@ yellow="#dbbc7f"
 
 mic() {
     if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
-        echo "Mic: <span color='$red'>Muted</span> | "
+        echo "MIC: <span color='$red'>Muted</span> | "
     else
-        echo "Mic: <span color='$green'>Not Muted</span> | "
+        echo "MIC: <span color='$green'>Not Muted</span> | "
     fi
 }
 
@@ -42,15 +42,17 @@ network() {
         signal=$(wifi_signal)
         name+=${signal:+ ($signal%)}
     fi
-    echo "Network: <span color='$color'>$name</span> | "
+    echo "NET: <span color='$color'>$name</span> | "
 }
 
 battery() {
-    local capacity color=$green
+    local capacity state color=$green
     capacity=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n 1)
     [[ -n $capacity ]] || return
+    state=$(cat /sys/class/power_supply/BAT*/status 2>/dev/null | head -n 1)
+    ((capacity < medium_battery)) && color=$yellow
     ((capacity <= low_battery)) && color=$red
-    echo "Battery: <span color='$color'>$capacity%</span> | "
+    echo "BAT: <span color='$color'>$capacity%${state:+ ($state)}</span> | "
 }
 
 power() {
@@ -65,7 +67,7 @@ power() {
         performance) color=$yellow ;;
     esac
     profile=${profile//-/ }
-    echo "Power: <span color='$color'>${profile^}</span> | "
+    echo "PWR: <span color='$color'>${profile^}</span> | "
 }
 
 layout() {
@@ -94,6 +96,7 @@ listen() {
     trap 'kill $(jobs -p) 2>/dev/null; exit' TERM
     swaymsg -m -t subscribe '["input"]' &                                            # layout
     pactl subscribe | grep --line-buffered -E "on (source|server) " &                # mic
+    busctl call org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.DBus.Peer Ping & # UPower only starts on demand, and sends no battery signals until then
     dbus-monitor --system \
         "type='signal',path_namespace='/org/freedesktop/UPower'" \
         "type='signal',path_namespace='/org/freedesktop/network1'" &                 # battery, power, network
